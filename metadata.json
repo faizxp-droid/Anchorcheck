@@ -1,0 +1,6 @@
+{
+  "name": "AnchorCheck",
+  "description": "Bill of Lading verification workbench for Blue Anchor Line and Carrier BLs, checking parties, container and seal numbers, gross weight, volume, package count, and SWB or Telex Release compliance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
