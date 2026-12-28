@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 import { verifyBlBatch, verifyBlPair } from './server/blVerifier.ts';
 
 const DEFAULT_KN_DOC_API_BASE =
-  'https://gateway.api.kuehne-nagel.com/document-management/discovery/document-retrieval/v1';
+  'https://internal.api.kuehne-nagel.com/document-management/discovery/document-retrieval/v1';
 
 function resolveKnDocApiBase(): string {
   const custom = process.env.KN_DOC_API_BASE_URL?.trim();
@@ -69,7 +69,7 @@ async function fetchWithTimeout(
   } catch (error: unknown) {
     if (error instanceof Error && error.name === 'AbortError') {
       const err = new Error(
-        'Timed out connecting to gateway.api.kuehne-nagel.com. Please check network connectivity and retry.'
+        'Timed out connecting to internal.api.kuehne-nagel.com. Please check network connectivity and retry.'
       ) as Error & { status?: number; code?: string };
       err.status = 504;
       err.code = 'KN_NETWORK_UNREACHABLE';
@@ -89,14 +89,14 @@ async function fetchWithTimeout(
       causeCode.includes('UNABLE_TO_VERIFY')
     ) {
       const err = new Error(
-        `TLS certificate verification failed (${causeCode}) connecting to gateway.api.kuehne-nagel.com. Set NODE_EXTRA_CA_CERTS to your corporate root CA .pem file and restart the local server.`
+        `TLS certificate verification failed (${causeCode}) connecting to internal.api.kuehne-nagel.com. Set NODE_EXTRA_CA_CERTS to your corporate root CA .pem file and restart the local server.`
       ) as Error & { status?: number; code?: string };
       err.status = 502;
       err.code = 'KN_TLS_ERROR';
       throw err;
     }
     const err = new Error(
-      'Unable to reach gateway.api.kuehne-nagel.com from this server. Check your network/VPN connectivity and retry.'
+      'Unable to reach internal.api.kuehne-nagel.com from this server. Check your network/VPN connectivity and retry.'
     ) as Error & { status?: number; code?: string };
     err.status = 502;
     err.code = 'KN_NETWORK_UNREACHABLE';

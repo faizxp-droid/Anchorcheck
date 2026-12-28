@@ -307,7 +307,7 @@ export function KnShipmentLookupView({
               )}
               {errorCode === 'KN_NETWORK_UNREACHABLE' && (
                 <p className="text-xs leading-relaxed opacity-90">
-                  Could not connect to <code className="font-mono">gateway.api.kuehne-nagel.com</code>.
+                  Could not connect to <code className="font-mono">internal.api.kuehne-nagel.com</code>.
                   Check your network/VPN connectivity or firewall rules and try again.
                 </p>
               )}

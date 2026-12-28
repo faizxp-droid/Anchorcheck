@@ -1,6 +1,6 @@
 # AnchorCheck — Local Hosting Guide
 
-Run AnchorCheck directly on your own computer so the backend can connect to the internal Kuehne + Nagel network/VPN (`gateway.api.kuehne-nagel.com`) while verifying Blue Anchor Line and Carrier Bills of Lading.
+Run AnchorCheck directly on your own computer so the backend can connect to the internal Kuehne + Nagel network/VPN (`internal.api.kuehne-nagel.com`) while verifying Blue Anchor Line and Carrier Bills of Lading.
 
 ## Prerequisites
 
@@ -49,11 +49,11 @@ npm run dev
 Open **http://localhost:3000** in your browser.
 
 - Upload individual PDFs, folders, or `.zip` archives on the default **Upload & Sample** screen to match and audit pairs by 7-digit tracking number.
-- Open **KN Shipments** to query `gateway.api.kuehne-nagel.com` directly by shipment tracking number.
+- Open **KN Shipments** to query `internal.api.kuehne-nagel.com` directly by shipment tracking number.
 
 ## Corporate Network / TLS Certificate Notes
 
-- **Corporate Root CA:** If Node.js reports a TLS certificate error when connecting to `gateway.api.kuehne-nagel.com`, point `NODE_EXTRA_CA_CERTS` to your corporate root CA `.pem` file before starting:
+- **Corporate Root CA:** If Node.js reports a TLS certificate error when connecting to `internal.api.kuehne-nagel.com`, point `NODE_EXTRA_CA_CERTS` to your corporate root CA `.pem` file before starting:
   - **macOS / Linux:** `NODE_EXTRA_CA_CERTS=/path/to/kn-root-ca.pem npm run dev`
   - **Windows PowerShell:** `$env:NODE_EXTRA_CA_CERTS="C:\path\to\kn-root-ca.pem"; npm run dev`
 - **Production Mode Locally:** To run a compiled production bundle locally instead of Vite dev middleware:
